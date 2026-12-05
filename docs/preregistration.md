@@ -87,4 +87,11 @@ to choose anything.
 
 ## Changes
 
-(none yet)
+- **2026-12-05, after the first full run (results seen):** FRED's UNRATE has no value for 2025-10 (not published
+  because of the US federal government shutdown). The `sahm` feature required all 3 months of the average and all
+  12 months of the trailing minimum, so it was missing from 2025-10 onward and the last forecast available was
+  2025-10. **Changed:** the 3-month average now needs at least 2 published months and the trailing minimum at least
+  11 of 12. Before 2025-10 UNRATE has no gaps, so every feature value used in training or evaluation is unchanged
+  (checked: the feature table is identical from 1961-02, the first month used, through 2025-09; the only other
+  difference is two 1949 `sahm` values that become defined, years before any month the models use). Scores and
+  verdicts are identical; only the descriptive latest-month readings move. Both runs' latest readings are reported.

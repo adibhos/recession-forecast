@@ -1,0 +1,150 @@
+{
+  "first_feature_month": "1961-02-01",
+  "first_forecast": "1975-01-01",
+  "evaluation_end": "2024-11-01",
+  "months_evaluated": 599,
+  "positive_months": 126,
+  "base_rate": 0.21035058430717862,
+  "recession_starts_in_evaluation": [
+    "1980-02-01",
+    "1981-08-01",
+    "1990-08-01",
+    "2001-04-01",
+    "2008-01-01",
+    "2020-03-01"
+  ],
+  "scores": {
+    "M0 climatology": {
+      "brier": 0.17692737674358405,
+      "log_loss": 0.5420225584179675,
+      "auc": 0.291788315044129,
+      "brier_skill": 0.0,
+      "mean_prob": 0.2663368017601134,
+      "base_rate": 0.21035058430717862
+    },
+    "M1 term spread (baseline)": {
+      "brier": 0.1541377528943457,
+      "log_loss": 0.5209402151966966,
+      "auc": 0.6928923789388907,
+      "brier_skill": 0.12880778695016049,
+      "mean_prob": 0.22472626789924616,
+      "base_rate": 0.21035058430717862
+    },
+    "M2 regularised logistic": {
+      "brier": 0.13986068557074463,
+      "log_loss": 0.4726469965474828,
+      "auc": 0.8426121681935635,
+      "brier_skill": 0.20950229328590086,
+      "mean_prob": 0.30947656206899404,
+      "base_rate": 0.21035058430717862
+    },
+    "M3 gradient boosting": {
+      "brier": 0.15777433848611525,
+      "log_loss": 0.4962992911311014,
+      "auc": 0.839357025403537,
+      "brier_skill": 0.10825367226931071,
+      "mean_prob": 0.3076933403854265,
+      "base_rate": 0.21035058430717862
+    },
+    "M2f financial-only logistic (robustness)": {
+      "brier": 0.1528386810183592,
+      "log_loss": 0.4780820617697192,
+      "auc": 0.8249773482331622,
+      "brier_skill": 0.13615018867394346,
+      "mean_prob": 0.31635836516236215,
+      "base_rate": 0.21035058430717862
+    }
+  },
+  "comparison_vs_baseline": {
+    "M2 regularised logistic": {
+      "brier_diff": -0.01427706732360106,
+      "brier_lo90": -0.0595849455376581,
+      "brier_hi90": 0.02238312603207376,
+      "log_loss_diff": -0.04829321864921393,
+      "log_loss_lo90": -0.21373181869738936,
+      "log_loss_hi90": 0.10290686795454143
+    },
+    "M3 gradient boosting": {
+      "brier_diff": 0.003636585591769536,
+      "brier_lo90": -0.0551529913532235,
+      "brier_hi90": 0.04454676731933462,
+      "log_loss_diff": -0.02464092406559531,
+      "log_loss_lo90": -0.24069545405810638,
+      "log_loss_hi90": 0.11128630289159604
+    },
+    "M2f financial-only logistic (robustness)": {
+      "brier_diff": -0.0012990718759865313,
+      "brier_lo90": -0.04699815595736677,
+      "brier_hi90": 0.04419354563624929,
+      "log_loss_diff": -0.04285815342697756,
+      "log_loss_lo90": -0.2019232427896866,
+      "log_loss_hi90": 0.10536508427139833
+    }
+  },
+  "verdicts": {
+    "M2 regularised logistic": {
+      "brier_lower_interval_below_0": false,
+      "log_loss_lower": true,
+      "beats_the_yield_curve": false
+    },
+    "M3 gradient boosting": {
+      "brier_lower_interval_below_0": false,
+      "log_loss_lower": true,
+      "beats_the_yield_curve": false
+    },
+    "M2f financial-only logistic (robustness)": {
+      "brier_lower_interval_below_0": false,
+      "log_loss_lower": true,
+      "beats_the_yield_curve": false
+    }
+  },
+  "c_choices": {
+    "logit": {
+      "0.1": 396,
+      "1.0": 214,
+      "0.01": 13
+    },
+    "logit_overruled_share": 0.6565008025682183,
+    "fin": {
+      "1.0": 455,
+      "0.1": 168
+    }
+  },
+  "latest_month": "2026-11-01",
+  "latest_probabilities": {
+    "M0 climatology": 0.2258485639686684,
+    "M1 term spread (baseline)": 0.26435207693487783,
+    "M2 regularised logistic": 0.2285662136439024,
+    "M3 gradient boosting": 0.23051815558072392,
+    "M2f financial-only logistic (robustness)": 0.2065215961128341
+  },
+  "latest_training_months": 766,
+  "features": [
+    "term",
+    "credit",
+    "ff_change",
+    "stocks",
+    "sahm",
+    "payrolls",
+    "indpro",
+    "permits"
+  ],
+  "financial_features": [
+    "term",
+    "credit",
+    "ff_change",
+    "stocks"
+  ],
+  "data_last_month": {
+    "term": "2026-11-01",
+    "credit": "2026-11-01",
+    "ff_change": "2026-11-01",
+    "stocks": "2026-11-01",
+    "sahm": "2026-11-01",
+    "payrolls": "2026-11-01",
+    "indpro": "2026-11-01",
+    "permits": "2026-11-01",
+    "usrec": "2026-11-01"
+  },
+  "runtime_seconds": 307.4
+}

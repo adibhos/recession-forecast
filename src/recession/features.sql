@@ -31,7 +31,8 @@ ORDER BY c.month;
 CREATE OR REPLACE TABLE features AS
 WITH step1 AS (
     SELECT *,
-        CASE WHEN count(UNRATE) OVER w3 = 3 THEN avg(UNRATE) OVER w3 END AS u3
+        -- >= 2 of 3 months: UNRATE has one unpublished month (2025-10, US government shutdown); earlier history has no gaps
+        CASE WHEN count(UNRATE) OVER w3 >= 2 THEN avg(UNRATE) OVER w3 END AS u3
     FROM monthly
     WINDOW w3 AS (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
 ),
@@ -41,7 +42,7 @@ step2 AS (
         BAA - GS10                                      AS credit,
         FEDFUNDS - lag(FEDFUNDS, 12) OVER w             AS ff_change,
         ln(spx / lag(spx, 12) OVER w)                   AS stocks,
-        CASE WHEN count(u3) OVER prev12 = 12 THEN u3 - min(u3) OVER prev12 END AS sahm_now,
+        CASE WHEN count(u3) OVER prev12 >= 11 THEN u3 - min(u3) OVER prev12 END AS sahm_now,
         ln(PAYEMS / lag(PAYEMS, 6) OVER w)              AS payrolls_now,
         ln(INDPRO / lag(INDPRO, 6) OVER w)              AS indpro_now,
         ln(PERMIT / lag(PERMIT, 12) OVER w)             AS permits_now,

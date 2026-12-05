@@ -7,11 +7,11 @@ Yahoo (``^GSPC``) through ``yfinance``. Everything is written under ``data/`` (g
 from __future__ import annotations
 
 import io
-import urllib.request
 from pathlib import Path
 
 import duckdb
 import pandas as pd
+import requests
 
 FRED_SERIES = ("GS10", "TB3MS", "BAA", "FEDFUNDS", "UNRATE", "PAYEMS", "INDPRO", "PERMIT", "USREC")
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}"
@@ -21,9 +21,9 @@ DB = DATA / "recession.duckdb"
 
 def download_fred(series: str, dest: Path = DATA / "fred") -> Path:
     dest.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(FRED_URL.format(series), headers={"User-Agent": "recession-forecast-research"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        text = resp.read().decode()
+    resp = requests.get(FRED_URL.format(series), timeout=60)
+    resp.raise_for_status()
+    text = resp.text
     df = pd.read_csv(io.StringIO(text))
     if df.shape[1] != 2 or len(df) < 100:
         raise ValueError(f"unexpected FRED response for {series}: {df.shape}")

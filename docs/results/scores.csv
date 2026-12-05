@@ -1,0 +1,6 @@
+,brier,log_loss,auc,brier_skill,mean_prob,base_rate
+M0 climatology,0.17693,0.54202,0.29179,0.00000,0.26634,0.21035
+M1 term spread (baseline),0.15414,0.52094,0.69289,0.12881,0.22473,0.21035
+M2 regularised logistic,0.13986,0.47265,0.84261,0.20950,0.30948,0.21035
+M3 gradient boosting,0.15777,0.49630,0.83936,0.10825,0.30769,0.21035
+M2f financial-only logistic (robustness),0.15284,0.47808,0.82498,0.13615,0.31636,0.21035

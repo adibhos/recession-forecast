@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Can machine learning beat the yield curve at forecasting US recessions? A pre-registered test"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["numpy>=2.0", "pandas>=2.2", "duckdb>=1.1", "scikit-learn>=1.5"]
+dependencies = ["numpy>=2.0", "pandas>=2.2", "duckdb>=1.1", "scikit-learn>=1.5", "requests>=2.31"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "matplotlib>=3.8"]

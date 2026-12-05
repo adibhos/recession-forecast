@@ -1,0 +1,4 @@
+,brier_diff,brier_lo90,brier_hi90,log_loss_diff,log_loss_lo90,log_loss_hi90
+M2 regularised logistic,-0.01428,-0.05958,0.02238,-0.04829,-0.21373,0.10291
+M3 gradient boosting,0.00364,-0.05515,0.04455,-0.02464,-0.24070,0.11129
+M2f financial-only logistic (robustness),-0.00130,-0.04700,0.04419,-0.04286,-0.20192,0.10537

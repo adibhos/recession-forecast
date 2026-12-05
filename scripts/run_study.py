@@ -7,9 +7,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
+
+# One thread for the tree model: results are identical, and OpenMP threads oversubscribe a busy machine badly.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 import numpy as np
 import pandas as pd
@@ -17,13 +21,13 @@ import pandas as pd
 from recession.data import FRED_SERIES, download_fred, download_spx, load_db
 from recession.evaluate import calibration, compare, scores
 from recession.features import ALL, FINANCIAL, build_features
+from recession.models import evaluation_end as eval_end_of
 from recession.models import (
     first_complete_month,
     logit_contributions,
     training_set,
     walk_forward,
 )
-from recession.models import evaluation_end as eval_end_of
 
 OUT = Path("docs/results")
 CHALLENGERS = {"logit": "M2 regularised logistic", "gbm": "M3 gradient boosting",

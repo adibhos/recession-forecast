@@ -1,0 +1,16 @@
+,,bin,months,mean_forecast,observed
+M1 term spread (baseline),0,"[0.00, 0.10)",252,0.0440,0.1389
+M1 term spread (baseline),1,"[0.10, 0.25)",147,0.1731,0.1088
+M1 term spread (baseline),2,"[0.25, 0.50)",125,0.3638,0.2720
+M1 term spread (baseline),3,"[0.50, 0.75)",49,0.6172,0.5306
+M1 term spread (baseline),4,"[0.75, 1.00)",26,0.8603,0.5769
+M2 regularised logistic,0,"[0.00, 0.10)",213,0.0417,0.0235
+M2 regularised logistic,1,"[0.10, 0.25)",130,0.1681,0.0769
+M2 regularised logistic,2,"[0.25, 0.50)",92,0.3524,0.2500
+M2 regularised logistic,3,"[0.50, 0.75)",85,0.6180,0.5176
+M2 regularised logistic,4,"[0.75, 1.00)",79,0.8821,0.5570
+M3 gradient boosting,0,"[0.00, 0.10)",286,0.0297,0.0280
+M3 gradient boosting,1,"[0.10, 0.25)",85,0.1695,0.2118
+M3 gradient boosting,2,"[0.25, 0.50)",55,0.3772,0.2727
+M3 gradient boosting,3,"[0.50, 0.75)",66,0.6476,0.4091
+M3 gradient boosting,4,"[0.75, 1.00)",107,0.9150,0.5421
