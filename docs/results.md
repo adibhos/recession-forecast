@@ -67,7 +67,7 @@ next (+0.35); the credit spread pushes it down (−0.37) (`latest_contributions.
 
 The first full run stopped at 2025-10 because one unemployment reading was never published (see the change below).
 Its 2025-10 readings were M1 0.40, M2 0.30, M3 0.77, M2f 0.30: gradient boosting's reading moved from 0.77 to 0.23
-in a year, the kind of instability its calibration table shows.
+in 13 months, the kind of instability its calibration table shows.
 
 ## Changes after the pre-registration
 
