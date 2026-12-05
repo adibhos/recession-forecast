@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recession"
+version = "0.1.0"
+description = "Can machine learning beat the yield curve at forecasting US recessions? A pre-registered test"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "pandas>=2.2", "duckdb>=1.1", "scikit-learn>=1.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "matplotlib>=3.8"]
+data = ["yfinance>=0.2.40"]
+paper = ["markdown>=3.5", "xhtml2pdf>=0.2.11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+recession = ["features.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --import-mode=importlib"
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "BLE"]
