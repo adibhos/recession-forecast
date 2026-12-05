@@ -17,6 +17,7 @@ from xhtml2pdf import default, pisa
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 FONTS = Path("C:/Windows/Fonts")
 REPO = "https://github.com/adibhos/recession-forecast"
+FOOTER = "Forecasting US recessions: machine learning against the yield curve"
 FACES = {(0, 0): "georgia.ttf", (1, 0): "georgiab.ttf", (0, 1): "georgiai.ttf", (1, 1): "georgiaz.ttf"}
 CSS = """
 @page { size: letter; margin: 0.6in 0.7in;
@@ -56,7 +57,7 @@ def main() -> int:
         default.DEFAULT_FONT["body"] = "Times-Roman"
         body = body.replace("−", "-").replace("≥", ">=")
     html = (f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body}"
-            f"<div id='foot'>Technical trading rules: a replication · page <pdf:pagenumber/></div></body></html>")
+            f"<div id='foot'>{FOOTER} · page <pdf:pagenumber/></div></body></html>")
     out = DOCS / "paper.pdf"
     with out.open("wb") as fh:
         status = pisa.CreatePDF(html, dest=fh, encoding="utf-8")
